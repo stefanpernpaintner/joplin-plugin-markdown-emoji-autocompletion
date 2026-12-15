@@ -1,6 +1,6 @@
 import {CodeMirrorControl} from "../api/types";
-import {Completion, CompletionContext, CompletionResult, CompletionSource} from '@codemirror/autocomplete';
 import {emojiKeyToUnicodeMapping} from "./defaultEmojis";
+import {buildEmojiCompletionOptions, createEmojiCompletionSource} from "./emojiCompletion";
 
 export default (context: { contentScriptId: string, postMessage: any }) => {
     return {
@@ -13,42 +13,8 @@ export default (context: { contentScriptId: string, postMessage: any }) => {
             const triggerCharacter = await context.postMessage('getTriggerCharacter');
             console.info(`trigger character loaded: ${triggerCharacter}`);
 
-            const emojisCompletionList: Completion[] = Object.entries(emojiKeyToUnicodeMapping).map(([key, unicode]) => {
-                const codePoints = unicode.split('-').map(hex => parseInt(hex, 16));
-                const emoji = String.fromCodePoint(...codePoints);
-                return {
-                    label: `${triggerCharacter}${key}${triggerCharacter}${emoji}`,
-                    apply: emoji,
-                };
-            });
-
-            // Match the trigger character followed by any characters valid in an emoji key.
-            const escapedTrigger = triggerCharacter.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            const matchPattern = new RegExp(`${escapedTrigger}[\\w+-]*$`);
-            const validFor = new RegExp(`^${escapedTrigger}[\\w+-]*$`);
-
-            // Inspired by https://code.haverbeke.berlin/codemirror/autocomplete/src/commit/main/src/completion.ts#L179
-            const completionSource: CompletionSource = (ctx: CompletionContext): CompletionResult | null => {
-                // We search for a match starting with the trigger character
-                const match = ctx.matchBefore(matchPattern);
-
-                // We return null if no match found
-                if (match === null && !ctx.explicit) {
-                    return null;
-                }
-
-                const word = match === null ? '' : match.text.slice(triggerCharacter.length);
-
-                return {
-                    from: match === null ? ctx.pos : match.from,
-                    options: emojisCompletionList.map((completion): Completion => ({
-                        ...completion,
-                        // We want exact matches to be displayed on top
-                        boost: completion.label.includes(word) ? 1 : 0,
-                    })),
-                    validFor,
-                };
-            };
+            const emojisCompletionList = buildEmojiCompletionOptions(triggerCharacter, emojiKeyToUnicodeMapping);
+            const completionSource = createEmojiCompletionSource(triggerCharacter, emojisCompletionList);
 
             codeMirrorWrapper.addExtension([
                 codeMirrorWrapper.joplinExtensions.completionSource(
