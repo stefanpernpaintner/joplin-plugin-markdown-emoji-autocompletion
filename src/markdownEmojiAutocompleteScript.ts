@@ -22,24 +22,31 @@ export default (context: { contentScriptId: string, postMessage: any }) => {
                 };
             });
 
+            // Match the trigger character followed by any characters valid in an emoji key.
+            const escapedTrigger = triggerCharacter.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const matchPattern = new RegExp(`${escapedTrigger}[\\w+-]*$`);
+            const validFor = new RegExp(`^${escapedTrigger}[\\w+-]*$`);
+
             // Inspired by https://code.haverbeke.berlin/codemirror/autocomplete/src/commit/main/src/completion.ts#L179
             const completionSource: CompletionSource = (ctx: CompletionContext): CompletionResult | null => {
-                // We search for a match
-                const word = ctx.matchBefore(/\w+$/);
+                // We search for a match starting with the trigger character
+                const match = ctx.matchBefore(matchPattern);
 
                 // We return null if no match found
-                if (word === null && !ctx.explicit) {
+                if (match === null && !ctx.explicit) {
                     return null;
                 }
 
+                const word = match === null ? '' : match.text.slice(triggerCharacter.length);
+
                 return {
-                    from: word.from,
+                    from: match === null ? ctx.pos : match.from,
                     options: emojisCompletionList.map((completion): Completion => ({
                         ...completion,
                         // We want exact matches to be displayed on top
-                        boost: completion.label.includes(word.text) ? 1 : 0,
+                        boost: completion.label.includes(word) ? 1 : 0,
                     })),
-                    validFor: /\w*$/,
+                    validFor,
                 };
             };
 
