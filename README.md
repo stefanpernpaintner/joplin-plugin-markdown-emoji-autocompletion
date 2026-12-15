@@ -26,5 +26,8 @@ See [Agent setup and onboarding](.agents/docs/agent-setup.md) for the repository
 ## Feedback
 If you have any feedback, suggestions, or issues, please open an issue on the [GitHub repository](https://github.com/stefanpernpaintner/joplin-plugin-markdown-emoji-autocompletion)
 
+## Changelog
+See [CHANGELOG.md](CHANGELOG.md) for release notes.
+
 ## License
 This plugin is licensed under the [MIT License](https://github.com/stefanpernpaintner/joplin-plugin-markdown-emoji-autocompletion/blob/main/LICENSE)
