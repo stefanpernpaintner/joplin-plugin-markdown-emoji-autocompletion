@@ -19,6 +19,10 @@ If you prefer to install the plugin manually, you can do so by following these s
 * Select the downloaded jpl file
 * Restart Joplin
 
+## AI agent setup
+
+See [Agent setup and onboarding](.agents/docs/agent-setup.md) for the repository's agent layout and conventions.
+
 ## Feedback
 If you have any feedback, suggestions, or issues, please open an issue on the [GitHub repository](https://github.com/stefanpernpaintner/joplin-plugin-markdown-emoji-autocompletion)
 

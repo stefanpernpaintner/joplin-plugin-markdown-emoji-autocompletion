@@ -2,3 +2,9 @@ dist/
 node_modules/
 publish/
 .idea/
+.agents/plans/**
+.claude/plans/**
+.claude/worktrees/**
+.claude/settings.local.json
+.claude/__pycache__
+CLAUDE.local.md
