@@ -2,14 +2,22 @@
 	"manifest_version": 1,
 	"id": "de.pernpas.joplin.markdown.emoji.autocomplete",
 	"app_min_version": "3.3",
-	"version": "1.1.0",
+	"version": "1.2.0",
 	"name": "Markdown Emoji Autocomplete",
 	"description": "This plugin provides an autocomplete feature for emojis in Joplin's Markdown editor.",
 	"author": "Stefan Pernpaintner",
 	"homepage_url": "https://github.com/stefanpernpaintner/joplin-plugin-markdown-emoji-autocompletion",
 	"repository_url": "https://github.com/stefanpernpaintner/joplin-plugin-markdown-emoji-autocompletion",
-	"keywords": ["joplin-plugin", "markdown", "emoji", "autocomplete"],
-	"categories": ["editor", "productivity"],
+	"keywords": [
+		"joplin-plugin",
+		"markdown",
+		"emoji",
+		"autocomplete"
+	],
+	"categories": [
+		"editor",
+		"productivity"
+	],
 	"screenshots": [],
 	"icons": {},
 	"promo_tile": {}
