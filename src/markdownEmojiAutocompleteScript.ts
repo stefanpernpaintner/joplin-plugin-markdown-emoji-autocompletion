@@ -1,17 +1,14 @@
 import {CodeMirrorControl} from "../api/types";
 import {emojiKeyToUnicodeMapping} from "./defaultEmojis";
-import {buildEmojiCompletionOptions, createEmojiCompletionSource} from "./emojiCompletion";
+import {buildEmojiCompletionOptions, createEmojiCompletionSource, normalizeTriggerCharacter} from "./emojiCompletion";
 
 export default (context: { contentScriptId: string, postMessage: any }) => {
     return {
         // An `async` was also added so that we can `await` the result of
         // `context.postMessage`:
         plugin: async (codeMirrorWrapper: CodeMirrorControl) => {
-            console.info('content script loaded');
-
             // Get the setting from the main plugin via postMessage
-            const triggerCharacter = await context.postMessage('getTriggerCharacter');
-            console.info(`trigger character loaded: ${triggerCharacter}`);
+            const triggerCharacter = normalizeTriggerCharacter(await context.postMessage('getTriggerCharacter'));
 
             const emojisCompletionList = buildEmojiCompletionOptions(triggerCharacter, emojiKeyToUnicodeMapping);
             const completionSource = createEmojiCompletionSource(triggerCharacter, emojisCompletionList);
