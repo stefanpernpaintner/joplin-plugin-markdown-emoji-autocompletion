@@ -2,7 +2,9 @@
 A plugin for Joplin that provides auto-completion for emojis in Markdown files.
 
 ## Features
-It provides a popup menu with emoji suggestions when typing `:` in a Markdown file. The suggestions are based on the emoji names and can be selected using the arrow keys or mouse.
+It provides a popup menu with emoji suggestions when typing the configured trigger character (default `:`) in a Markdown file. The suggestions are based on the emoji names and can be selected using the arrow keys or mouse.
+
+You can also open the suggestion popup manually with `Ctrl+Space` (Alt + backtick on macOS). This is CodeMirror's built-in completion shortcut, so it is not configurable in Joplin's keyboard settings.
 
 ## Installation
 The typical way to install plugins is through the built-in Joplin plugin manager.
