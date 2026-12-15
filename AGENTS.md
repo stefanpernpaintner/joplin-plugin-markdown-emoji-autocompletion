@@ -5,8 +5,9 @@ Joplin plugin providing Markdown emoji autocompletion (suggests emojis after typ
 ## Commands
 
 - Build plugin archive: `npm run dist` (outputs to `dist/` and `publish/`)
+- Run tests: `npm test` (Vitest)
 
-Node 20 (`.nvmrc`). No automated tests or linter are configured.
+Node 24 (`.nvmrc`). No linter is configured.
 
 ## Planning
 

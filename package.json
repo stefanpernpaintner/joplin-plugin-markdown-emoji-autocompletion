@@ -19,7 +19,7 @@
     "@codemirror/autocomplete": "^6.18.6",
     "@codemirror/state": "^6.7.6",
     "@codemirror/view": "^6.37.1",
-    "@types/node": "^20.19.43",
+    "@types/node": "^24.19.5",
     "chalk": "^4.1.0",
     "copy-webpack-plugin": "^11.0.0",
     "fs-extra": "^10.1.0",
